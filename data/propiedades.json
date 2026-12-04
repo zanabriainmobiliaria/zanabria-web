@@ -81,7 +81,7 @@
       "supTotal": 556,
       "operacion": "venta",
       "dormitorios": 3,
-      "titulo": "Casa 3 dormitorios, Las Dunas, Monte Hermoso.",
+      "titulo": "Las Dunas, Monte Hermoso.",
       "destacada": false
     },
     {
@@ -114,7 +114,7 @@
       "moneda": "ARS",
       "operacion": "alquiler",
       "dormitorios": 1,
-      "titulo": "1 dormitorio, largo lavadero calle Belgrano a la vuelta del Teatro Municipal.",
+      "titulo": "A la vuelta del Teatro Municipal.",
       "destacada": false,
       "expensas": 87000
     },
@@ -143,7 +143,7 @@
       "moneda": "ARS",
       "operacion": "alquiler",
       "dormitorios": 1,
-      "titulo": "Departameno 1 dormitorio. Lamadrid 62. Piso 9",
+      "titulo": "Lamadrid 62. Piso 9",
       "destacada": false,
       "expensas": 70000
     },
@@ -203,8 +203,8 @@
       "supTotal": 432,
       "operacion": "venta",
       "dormitorios": 3,
-      "titulo": "Casa en Venta, San Ignacio, Bahía Blanca",
-      "destacada": false
+      "titulo": "San Ignacio, Bahía Blanca",
+      "destacada": true
     },
     {
       "supCubierta": 38,
@@ -235,7 +235,7 @@
       "moneda": "USD",
       "operacion": "venta",
       "dormitorios": 1,
-      "titulo": "Departamento de 1 dormitorio en Barrio Universitario, a metros de la UNS 🏙️",
+      "titulo": "Primera Junta, Barrio Universitario, a metros de la UNS 🏙️",
       "destacada": false
     },
     {
@@ -279,7 +279,7 @@
       "supTotal": 600,
       "operacion": "venta",
       "dormitorios": 3,
-      "titulo": "Casa en Pago Chico",
+      "titulo": "Pago Chico",
       "destacada": true
     },
     {
@@ -358,7 +358,7 @@
       "moneda": "ARS",
       "operacion": "alquiler",
       "dormitorios": 0,
-      "titulo": "Funcional en Zelarrayan 441",
+      "titulo": "Funcional en el centro, piso 12",
       "destacada": false,
       "expensas": 95000
     },
@@ -393,7 +393,7 @@
       "supTotal": 46,
       "operacion": "alquiler",
       "dormitorios": 1,
-      "titulo": "Departamento en Zapiola 1451",
+      "titulo": "Barrio Universitario, un dormitorio",
       "destacada": false,
       "expensas": 55000
     },
@@ -427,7 +427,7 @@
       "moneda": "USD",
       "operacion": "venta",
       "dormitorios": 1,
-      "titulo": "Departamento renovado a nuevo en Yrigoyen 227",
+      "titulo": "Departamento renovado a nuevo",
       "destacada": false
     },
     {
@@ -446,7 +446,7 @@
         "/assets/img/editable-publicación.pngyuk.png"
       ],
       "direccion": "Corrientes 336",
-      "estadoOperacion": "Disponible",
+      "estadoOperacion": "Alquilada",
       "antiguedad": "10 a 20 años",
       "banos": 1,
       "tipo": "Departamento",
@@ -463,9 +463,9 @@
       "activa": true,
       "barrio": "Centro",
       "ambientes": 5,
-      "precio": 105000,
+      "precio": 108000,
       "localidad": "Bahía Blanca",
-      "descripcion": "Departamento en venta | Avenida Alem 686\n\nExcelente oportunidad de compra sobre una de las avenidas más importantes de Bahía Blanca.\n\nEl departamento cuenta con aproximadamente 100 m², dos dormitorios, dos baños, cocina espaciosa y un amplio living comedor con excelentes vistas sobre Avenida Alem.\n\nLa propiedad se encuentra para refaccionar, principalmente en cuestiones de pintura, piso de la cocina y obra de gas, servicio del cual actualmente no dispone.\n\nLo más destacable de esta propiedad es su valor de venta. Tanto por su ubicación como por sus dimensiones, representa una gran oportunidad para adquirir un departamento a un precio muy competitivo dentro de la zona, invertir en su renovación y conseguir una propiedad de mayor valor.\n\nUna alternativa interesante tanto para quienes buscan invertir como para quienes desean renovar un departamento a su propio gusto en una ubicación privilegiada de la ciudad.\n\nValor de venta: USD 105.000.\n\nInmobiliaria Zanabria.",
+      "descripcion": "Departamento en venta | Avenida Alem 686\n\nExcelente oportunidad de compra sobre una de las avenidas más importantes de Bahía Blanca.\n\nEl departamento cuenta con aproximadamente 100 m², dos dormitorios, dos baños, cocina espaciosa y un amplio living comedor con excelentes vistas sobre Avenida Alem.\n\nLa propiedad se encuentra para refaccionar, principalmente en cuestiones de pintura, piso de la cocina y obra de gas, servicio del cual actualmente no dispone.\n\nLo más destacable de esta propiedad es su valor de venta. Tanto por su ubicación como por sus dimensiones, representa una gran oportunidad para adquirir un departamento a un precio muy competitivo dentro de la zona, invertir en su renovación y conseguir una propiedad de mayor valor.\n\nUna alternativa interesante tanto para quienes buscan invertir como para quienes desean renovar un departamento a su propio gusto en una ubicación privilegiada de la ciudad.\n\nValor de venta: USD 108.000.\n\nInmobiliaria Zanabria.",
       "fotos": [
         "/assets/img/editable-publicación.pnguyky8ygky7k.png",
         "/assets/img/editable-publicación.pngaxaa.png",
@@ -491,9 +491,114 @@
       "moneda": "USD",
       "operacion": "venta",
       "dormitorios": 3,
-      "titulo": "Departamento en Avenida Alem",
+      "titulo": "Avenida Alem y Casanova, 3 dormitorios",
       "destacada": true,
       "expensas": 150000
+    },
+    {
+      "supCubierta": 45,
+      "activa": true,
+      "barrio": "Universitario",
+      "ambientes": 2,
+      "precio": 68000,
+      "localidad": "Bahia Blanca",
+      "descripcion": "**Departamento en venta en Barrio Universitario | Santiago del Estero 466**\n\nUbicado en Barrio Universitario, a metros de Avenida Alem y próximo a la UNS, UTN, Universidad Siglo 21 y Escuela de Artes Visuales.\n\nLa propiedad cuenta con una superficie cubierta de 45 m², distribuidos en un amplio living comedor, cocina separada, un dormitorio con placard, antebaño y baño.\n\nSe encuentra en un tercer piso por escalera, cuenta con calefacción central y se destaca por su vista despejada al frente, su luminosidad y su muy buen estado de conservación.\n\n**Características principales:**\n- Superficie cubierta: 45 m².\n- 1 dormitorio con placard.\n- 1 baño con antebaño.\n- Cocina independiente.\n- Amplio living comedor.\n- Calefacción central.\n- Tercer piso por escalera.\n- Antigüedad: entre 10 y 20 años.\n\nPor su ubicación y cercanía a los principales centros universitarios de la ciudad, representa una interesante oportunidad tanto para vivienda propia como para inversión destinada a la renta.\n\n**Valor de venta: USD 68.000.**\n\nPara más información o coordinar una visita, comunicarse con Inmobiliaria Zanabria.",
+      "fotos": [
+        "/assets/img/img_3551.png",
+        "/assets/img/img_3544.png",
+        "/assets/img/img_3546.png",
+        "/assets/img/img_3545.png",
+        "/assets/img/img_3542.png",
+        "/assets/img/img_3550.png",
+        "/assets/img/img_3548.png",
+        "/assets/img/img_3543.png",
+        "/assets/img/img_3547.png",
+        "/assets/img/img_3549.png"
+      ],
+      "direccion": "Santiago Del Estero 466",
+      "estadoOperacion": "Disponible",
+      "antiguedad": "Mayor a 20 años",
+      "banos": 1,
+      "tipo": "Departamento",
+      "estadoConservacion": "Bueno",
+      "moneda": "USD",
+      "operacion": "venta",
+      "dormitorios": 1,
+      "titulo": "Departamento Barrio Universitario, Saniago del Estero 466",
+      "destacada": false,
+      "expensas": 90000
+    },
+    {
+      "supCubierta": 48,
+      "activa": true,
+      "barrio": "Centro",
+      "ambientes": 2,
+      "precio": 600000,
+      "localidad": "Bahía Blanca",
+      "descripcion": "**DEPARTAMENTO EN ALQUILER | DONADO 74**\n\n**Valor mensual: $600.000.**\n\nAmplio departamento de un dormitorio ubicado en pleno centro de Bahía Blanca. Cuenta con ambientes de buenas dimensiones, buena iluminación natural y una cómoda distribución.\n\n**Características:**\n\n- 1 dormitorio.\n- 1 baño.\n- Amplio living comedor.\n- Cocina separada y espaciosa.\n- Lavadero con espacio de guardado.\n- Buena iluminación natural.\n\nPor su ubicación y características, es ideal para quienes trabajan en el centro y buscan mudarse solos, con cercanía a comercios, oficinas y transporte público.\n\nPara más información, consultar requisitos o coordinar una visita, comunicarse por mensaje privado.\n\n**Inmobiliaria Zanabria.**",
+      "fotos": [
+        "/assets/img/editable-publicación.pngwda.png",
+        "/assets/img/editable-publicación.pngafee.png",
+        "/assets/img/editable-publicación.pngseese.png",
+        "/assets/img/editable-publicación.pngefsees.png",
+        "/assets/img/editable-publicación.pngeffees.png",
+        "/assets/img/editable-publicación.pngawaw.png",
+        "/assets/img/editable-publicación.pngsdfes.png",
+        "/assets/img/editable-publicación.pngghgfn.png"
+      ],
+      "direccion": "Donado 74",
+      "estadoOperacion": "Disponible",
+      "antiguedad": "Mayor a 20 años",
+      "banos": 1,
+      "tipo": "Departamento",
+      "estadoConservacion": "Muy bueno",
+      "moneda": "ARS",
+      "operacion": "alquiler",
+      "dormitorios": 1,
+      "titulo": "Un dormitorio, centro.",
+      "destacada": false,
+      "expensas": 100000
+    },
+    {
+      "supCubierta": 98,
+      "activa": true,
+      "barrio": "Centro",
+      "ambientes": 4,
+      "precio": 72000,
+      "localidad": "Bahia Blanca",
+      "descripcion": "**Departamento en venta | USD 72.000**\n\nNuevo ingreso de un departamento de aproximadamente 98 m², ubicado en el mismo edificio donde se encuentra nuestra inmobiliaria.\n\nLa propiedad cuenta con dos dormitorios con placard, dos baños (uno completo y otro de servicio), cocina separada de buenas dimensiones y un amplio living comedor.\n\nSe destaca principalmente por la amplitud de sus ambientes, su distribución y su interesante valor de venta en relación con los metros cuadrados de la propiedad.\n\nUna muy buena oportunidad de compra para quienes buscan un departamento espacioso a un precio accesible.\n\n**Valor de venta: USD 72.000.**\n\nPara más información o coordinar una visita, comunicarse con Inmobiliaria Zanabria.",
+      "fotos": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "direccion": "Darregueira 75",
+      "estadoOperacion": "Disponible",
+      "antiguedad": "Mayor a 20 años",
+      "banos": 2,
+      "tipo": "Departamento",
+      "estadoConservacion": "Bueno",
+      "moneda": "USD",
+      "supTotal": "",
+      "operacion": "venta",
+      "dormitorios": 2,
+      "titulo": "Amplio departamento de 2 dormitorios y 2 baños en zona centro",
+      "destacada": true,
+      "expensas": 100000
     }
   ]
 }
