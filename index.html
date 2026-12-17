@@ -9,7 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zanabria Inmobiliaria">
 <meta property="og:description" content="La casa que buscás existe. Propiedades en venta y alquiler en Bahía Blanca.">
-<meta property="og:image" content="logo-zanabria-navy.png">
+<meta property="og:image" content="https://zanabriainmobiliaria.com.ar/logo-zanabria-navy.png">
+<meta property="og:url" content="https://zanabriainmobiliaria.com.ar/">
+<meta property="og:locale" content="es_AR">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A1628'/%3E%3Cpath d='M6 17.5 16 8.5l10 9' fill='none' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='square'/%3E%3Crect x='6' y='21' width='20' height='3.4' fill='%235FA8D3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -483,6 +485,10 @@ strong{font-weight:600}
 .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;margin:22px 0;padding:18px 0;border-block:1px solid var(--linea)}
 .spec b{display:block;font-size:20px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
 .spec span{display:block;margin-top:4px;font-size:14px;color:var(--texto-2)}
+.ficha-acciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px;max-width:420px}
+.ficha-acciones .btn{width:100%}
+.btn--wa{background:#25D366;border-color:#25D366;color:var(--navy)}
+@media (hover:hover){.btn--wa:hover{background:#1EBE5A;border-color:#1EBE5A;color:var(--navy)}}
 .bloque{margin-top:22px}
 .mini-tit{margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -1722,6 +1728,62 @@ const DEFAULTS = {
     buscadorOpciones();
   }
 
+  /* ---------- Compartir y consultar una propiedad ---------- */
+  /* Cada propiedad tiene su enlace: ?propiedad=rosales-y-agote abre la web con esa ficha */
+  const numConsulta = waB || "5492914317519";
+  const slugs = new Map();
+  (function () {
+    const usados = {};
+    (CONFIG.propiedades || []).forEach((p) => {
+      const base = String(txt(p.id) || lineasDe(p)[0] || txt(p.titulo) || "propiedad")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "propiedad";
+      let s = base, n = 2;
+      while (usados[s]) s = base + "-" + (n++);
+      usados[s] = true;
+      slugs.set(p, s);
+    });
+  })();
+  const linkDe = (p) => location.origin + location.pathname + "?propiedad=" + encodeURIComponent(slugs.get(p) || "");
+  const fichaCorta = (p) => { const l = lineasDe(p); return [l[1], l[0], precioTexto(p)].filter(Boolean).join("\n"); };
+  const mensajeConsulta = (p) => (estaCerrada(p)
+    ? "Hola, vi en la web una propiedad que ya está " + estadoDe(p).toLowerCase() + ". Busco algo parecido."
+    : "Hola, me interesa esta propiedad. ¿Sigue disponible?") +
+    "\n\n" + fichaCorta(p) + "\n" + linkDe(p);
+  const ICONO_COMPARTIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+  const ICONO_WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2m5.8 14.03c-.24.68-1.42 1.3-1.96 1.34-.5.04-.99.22-3.34-.7-2.81-1.11-4.6-3.98-4.74-4.17-.14-.19-1.13-1.5-1.13-2.86s.71-2.03.97-2.31c.25-.28.55-.35.73-.35h.53c.17 0 .4-.06.62.48.24.57.8 1.98.87 2.12.07.14.12.31.02.5-.09.19-.14.31-.28.47l-.42.49c-.14.14-.28.29-.12.57.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.66.78 1.94.92.28.14.47.21.54.33.07.12.07.68-.17 1.36"/></svg>';
+
+  function compartir(boton) {
+    if (!actual) return;
+    const url = linkDe(actual);
+    const texto = "Mirá esta propiedad de Zanabria Inmobiliaria:\n" + fichaCorta(actual);
+    if (navigator.share) {
+      navigator.share({ title: "Zanabria Inmobiliaria", text: texto, url: url }).catch(() => {});
+      return;
+    }
+    const etiqueta = boton && boton.querySelector("span");
+    const avisar = (t) => {
+      if (!etiqueta) return;
+      etiqueta.textContent = t;
+      setTimeout(() => { etiqueta.textContent = "Compartir"; }, 2500);
+    };
+    const copiarViejo = () => {
+      const a = document.createElement("textarea");
+      a.value = url; a.setAttribute("readonly", ""); a.style.position = "fixed"; a.style.opacity = "0";
+      (modal || document.body).appendChild(a); a.select();
+      let ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      a.remove();
+      avisar(ok ? "Enlace copiado" : "No se pudo copiar");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => avisar("Enlace copiado"), copiarViejo);
+    else copiarViejo();
+  }
+  const ponerEnlace = (p) => { try { history.replaceState(null, "", "?propiedad=" + encodeURIComponent(slugs.get(p) || "")); } catch (e) { /* sin historial */ } };
+  const sacarEnlace = () => {
+    if (location.search.indexOf("propiedad=") === -1) return;
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* sin historial */ }
+  };
+
   /* ---------- Modal de propiedad ---------- */
   const modal = $("#modal");
   let gi = 0, actual = null, visor = false;
@@ -1787,6 +1849,11 @@ const DEFAULTS = {
         '<p class="modal__precio">' + esc(precioTexto(p)) +
           (num(p.precio) && p.operacion === "alquiler" ? ' <small style="font-size:16px;font-weight:400">por mes</small>' : "") + "</p>" +
         (num(p.expensas) ? '<p style="font-size:15px;margin:0">+ $ ' + esc(nf.format(num(p.expensas))) + " de expensas</p>" : "") +
+        '<div class="ficha-acciones">' +
+          '<button class="btn btn--linea btn--chico" type="button" data-compartir>' + ICONO_COMPARTIR + '<span aria-live="polite">Compartir</span></button>' +
+          '<a class="btn btn--wa btn--chico" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp" href="' +
+            esc(waCon(numConsulta, mensajeConsulta(p))) + '">' + ICONO_WA + "<span>WhatsApp</span></a>" +
+        "</div>" +
         filaSpecs(p) +
         (txt(p.descripcion) ? "<p>" + esc(p.descripcion).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") + "</p>" : "") +
         chips("Servicios", p.servicios) +
@@ -1818,9 +1885,7 @@ const DEFAULTS = {
                 '<button class="btn btn--linea" type="button" data-envio="wa">Consultar por WhatsApp</button>' +
                 (txt(CONFIG.marca.email) ? '<button class="btn btn--linea" type="button" data-envio="mail">Consultar por email</button>' : "") +
               "</div></form>" +
-            '<div class="acciones"><a class="btn btn--plata btn--chico" target="_blank" rel="noopener" href="' +
-              esc(waLink(msg)) + '">Consulta rápida sin formulario</a>' +
-              '<a class="btn btn--linea btn--chico" href="#agenda" data-cerrar>Agendar una visita</a></div>') +
+            '<div class="acciones"><a class="btn btn--linea btn--chico" href="#agenda" data-cerrar>Agendar una visita</a></div>') +
       "</div></div>" +
       (visor
         ? '<div class="visor" data-visor>' +
@@ -1842,8 +1907,10 @@ const DEFAULTS = {
     pintarModal();
     if (typeof modal.showModal === "function") modal.showModal(); else modal.setAttribute("open", "");
     document.body.style.overflow = "hidden";
+    ponerEnlace(p);
   }
   function cerrarModal() {
+    sacarEnlace();
     if (!modal) return;
     if (typeof modal.close === "function" && modal.open) modal.close(); else modal.removeAttribute("open");
     document.body.style.overflow = "";
@@ -1909,6 +1976,8 @@ const DEFAULTS = {
       if (e.target.closest("[data-cerrar-visor]")) { visor = false; pintarModal(); return; }
       if (visor && e.target.closest("[data-visor]")) { visor = false; pintarModal(); return; }
       if (e.target.closest("[data-abrir-visor]")) { visor = true; pintarModal(); return; }
+      const comp = e.target.closest("[data-compartir]");
+      if (comp) { compartir(comp); return; }
       const env = e.target.closest("[data-envio]");
       if (env) { enviarConsulta(env.getAttribute("data-envio")); return; }
       if (e.target === modal) cerrarModal();
@@ -1935,7 +2004,7 @@ const DEFAULTS = {
       gi += dx < 0 ? 1 : -1;
       pintarModal();
     }, { passive: true });
-    modal.addEventListener("close", () => { document.body.style.overflow = ""; });
+    modal.addEventListener("close", () => { document.body.style.overflow = ""; sacarEnlace(); });
     modal.addEventListener("cancel", (e) => {
       if (visor) { e.preventDefault(); visor = false; pintarModal(); return; }
       document.body.style.overflow = "";
@@ -2083,6 +2152,13 @@ const DEFAULTS = {
   sincronizarFiltros();
   pintar();
   observar();
+
+  /* Si se entró con el enlace de una propiedad, se abre su ficha */
+  const pedida = new URLSearchParams(location.search).get("propiedad");
+  if (pedida) {
+    const buscada = publicadas().find((x) => slugs.get(x) === pedida);
+    if (buscada) abrirPropiedad(buscada); else sacarEnlace();
+  }
 
   /* En el celular los filtros arrancan plegados */
   const cajaFiltros = $("#filtrosCaja");
