@@ -1,7 +1,7 @@
 {
   "proyectos": [
     {
-      "activo": true,
+      "activo": false,
       "nombre": "Nombre del proyecto",
       "estado": "En construcción",
       "ubicacion": "Calle y altura",
