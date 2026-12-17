@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0A1628">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zanabria Inmobiliaria">
-<meta property="og:description" content="La casa que buscás existe. Propiedades en venta y alquiler en Bahía Blanca.">
+<meta property="og:description" content="La casa que buscás existe. Más de 20 años acompañando a nuestros clientes en Bahía Blanca.">
 <meta property="og:image" content="https://zanabriainmobiliaria.com.ar/logo-zanabria-navy.png">
 <meta property="og:url" content="https://zanabriainmobiliaria.com.ar/">
 <meta property="og:locale" content="es_AR">
@@ -43,7 +43,8 @@
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --marco:clamp(16px,4.2vw,56px);
   --nav-h:64px;
-  --r:6px;
+  --r:6px;          /* botones y campos */
+  --r-foto:16px;    /* fotos y tarjetas */
   --sec:clamp(56px,8vw,104px);
 }
 @media (min-width:1100px){:root{--nav-h:76px}}
@@ -203,19 +204,19 @@ strong{font-weight:600}
 .portada{padding-top:clamp(32px,5vw,64px);scroll-margin-top:var(--nav-h)}
 .portada__grid{display:grid;gap:28px}
 .portada__txt{display:flex;flex-direction:column;gap:20px;min-width:0}
-.portada__txt .bajada{max-width:34ch;font-size:clamp(17px,1.6vw,20px);margin:0}
-.buscador{background:var(--blanco);border:1px solid var(--borde);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:14px;max-width:560px}
+.portada__txt .bajada{max-width:46ch;font-size:clamp(17px,1.6vw,20px);margin:0}
+.buscador{background:var(--blanco);border:1px solid var(--borde);border-radius:var(--r-foto);padding:14px;display:flex;flex-direction:column;gap:14px;max-width:560px}
 .buscador .segmento{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .buscador__campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .buscador__campos label{display:flex;flex-direction:column;gap:6px;min-width:0}
 .buscador .btn{min-height:50px}
 .portada__tasar{margin:0;font-size:16px;color:var(--texto-2)}
 .portada__tasar a{font-weight:600}
-.portada__foto{margin:0 calc(var(--marco) * -1);display:flex;flex-direction:column;gap:10px;min-width:0}
-.portada__abrir{position:relative;display:block;width:100%;padding:0;border:0;background:var(--steel);cursor:pointer;overflow:hidden}
+.portada__foto{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.portada__abrir{position:relative;display:block;width:100%;padding:0;border:0;background:var(--steel);cursor:pointer;overflow:hidden;border-radius:var(--r-foto)}
 .portada__abrir img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.portada__sello{position:absolute;left:0;bottom:16px;background:var(--navy);color:var(--blanco);font-size:14px;font-weight:600;padding:8px 14px}
-.portada__foto figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--texto-2);padding-inline:var(--marco)}
+.portada__sello{position:absolute;left:16px;bottom:16px;background:var(--navy);color:var(--blanco);font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px}
+.portada__foto figcaption{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--texto-2)}
 .portada__foto figcaption b{font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
 .portada__pie{display:none}
 .cap-dir{display:none}
@@ -227,9 +228,8 @@ strong{font-weight:600}
   .portada__grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:32px;align-items:center}
   .portada__txt{grid-column:1 / span 6;gap:28px}
   .portada__foto{grid-column:8 / span 5;margin:0;gap:12px}
-  .portada__abrir{border-radius:4px}
   .portada__abrir img{aspect-ratio:4/5}
-  .portada__sello{bottom:24px;padding:9px 16px}
+  .portada__sello{left:20px;bottom:20px;padding:9px 16px}
   .portada__foto figcaption{padding:0}
   .cap-dir{display:inline}
   .portada--sola .portada__txt{grid-column:1 / span 8}
@@ -273,14 +273,14 @@ strong{font-weight:600}
 
 .ficha{
   display:flex;flex-direction:column;min-width:0;padding:0;border:0;text-align:left;cursor:pointer;
-  background:var(--blanco);color:var(--navy);border-radius:var(--r);overflow:hidden;
+  background:var(--blanco);color:var(--navy);border-radius:var(--r-foto);overflow:hidden;
   box-shadow:0 1px 2px rgba(10,22,40,.06);transition:box-shadow .15s ease;
 }
 @media (hover:hover){.ficha:hover{box-shadow:0 14px 32px -16px rgba(10,22,40,.45)}}
 .ficha__foto{position:relative;display:block;background:var(--steel)}
 .ficha__foto img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.ficha__tags{position:absolute;left:0;top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.tag{background:var(--navy);color:var(--blanco);font-size:14px;font-weight:600;line-height:1.2;padding:8px 14px}
+.ficha__tags{position:absolute;left:14px;top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tag{background:var(--navy);color:var(--blanco);font-size:14px;font-weight:600;line-height:1.2;padding:7px 12px;border-radius:8px}
 .tag--alerta,.tag--cerrada{background:var(--blanco);color:var(--navy)}
 .ficha__cuerpo{display:flex;flex-direction:column;gap:4px;padding:18px 20px 20px;flex:1}
 .ficha__precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -301,7 +301,7 @@ strong{font-weight:600}
 .ficha__info{display:contents}
 @media (min-width:1000px){.ficha--grande .ficha__info{display:flex}}
 
-.vacio{grid-column:1 / -1;background:var(--blanco);border-radius:var(--r);padding:48px 24px;text-align:center}
+.vacio{grid-column:1 / -1;background:var(--blanco);border-radius:var(--r-foto);padding:48px 24px;text-align:center}
 .vacio h3{margin-bottom:10px}
 .vacio .acciones{justify-content:center}
 
@@ -320,11 +320,11 @@ strong{font-weight:600}
 .promesas svg{width:20px;height:20px;flex:none;margin-top:3px;stroke:var(--steel);fill:none;stroke-width:2}
 .sec--navy .promesas svg{stroke:var(--acento)}
 .mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.mosaico figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--steel)}
+.mosaico figure{margin:0;position:relative;overflow:hidden;border-radius:var(--r-foto);background:var(--steel)}
 .mosaico figure:first-child{grid-column:1 / -1}
 .mosaico img{width:100%;aspect-ratio:1;object-fit:cover}
 .mosaico figure:first-child img{aspect-ratio:16/10}
-.mosaico figcaption{position:absolute;left:0;bottom:12px;background:var(--navy);color:var(--blanco);font-size:14px;font-weight:500;padding:7px 12px}
+.mosaico figcaption{position:absolute;left:12px;bottom:12px;background:var(--navy);color:var(--blanco);font-size:14px;font-weight:500;padding:7px 12px;border-radius:8px}
 
 /* ==========================================================================
    NOSOTROS (navy)
@@ -359,7 +359,7 @@ strong{font-weight:600}
 
 /* Persona (Andrea, comunidad) */
 .persona{
-  margin-top:48px;background:var(--navy);color:var(--hielo);border-radius:var(--r);
+  margin-top:48px;background:var(--navy);color:var(--hielo);border-radius:var(--r-foto);
   padding:clamp(24px,3.4vw,40px);display:grid;gap:20px;align-items:center;
 }
 .persona h3{color:var(--blanco)}
@@ -380,18 +380,18 @@ strong{font-weight:600}
 /* ==========================================================================
    POZO
    ========================================================================== */
-.marco{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--navy)}
+.marco{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-foto);background:var(--navy)}
 .marco video,.marco iframe{width:100%;height:100%;border:0;display:block;object-fit:cover}
 .pie-media{margin-top:10px;font-size:14px;color:var(--texto-2)}
 .tour{margin-top:40px}
-.tour__marco{position:relative;width:100%;aspect-ratio:16/9;background:var(--navy);border-radius:4px;overflow:hidden}
+.tour__marco{position:relative;width:100%;aspect-ratio:16/9;background:var(--navy);border-radius:var(--r-foto);overflow:hidden}
 .tour__marco iframe{width:100%;height:100%;border:0;display:block}
 .tour__prox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;color:var(--hielo)}
 .tour__prox-tit{font-family:var(--serif);font-size:24px;color:var(--blanco);margin:0}
 .tour__prox-txt{max-width:46ch;margin:0;color:var(--hielo)!important}
 .prox{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--steel)}
 
-.proyecto{background:var(--blanco);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.proyecto{background:var(--blanco);border-radius:var(--r-foto);overflow:hidden;margin-top:40px}
 .proyecto__cab{display:grid}
 .proyecto__foto{background:var(--steel)}
 .proyecto__foto img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
@@ -416,7 +416,7 @@ strong{font-weight:600}
 .horario dt{font-size:15px;color:var(--acento-suave)}
 .horario dd{margin:0;font-size:16px;font-weight:500;color:var(--blanco)}
 .form__aviso{font-size:15px;line-height:1.55;margin-top:16px}
-.form{background:var(--blanco);color:var(--navy);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.form{background:var(--blanco);color:var(--navy);border-radius:var(--r-foto);padding:clamp(20px,3vw,32px)}
 .form .kicker{color:var(--steel)}
 .form p.form__aviso{color:var(--texto-2)}
 .form__grid{display:grid;gap:14px}
@@ -425,7 +425,7 @@ strong{font-weight:600}
 .sec--navy .agenda__ok .btn--linea{background:var(--blanco);border-color:var(--borde-campo);color:var(--navy)}
 @media (hover:hover){.sec--navy .form .btn:not(.btn--linea):hover,.sec--navy .agenda__ok .btn:not(.btn--linea):hover{background:var(--steel);border-color:var(--steel);color:var(--blanco)}}
 @media (min-width:640px){.form__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.campo--ancho{grid-column:1 / -1}}
-.agenda__ok{background:var(--blanco);color:var(--navy);border-radius:var(--r);overflow:hidden}
+.agenda__ok{background:var(--blanco);color:var(--navy);border-radius:var(--r-foto);overflow:hidden}
 .agenda__ok header{padding:18px 22px;border-bottom:1px solid var(--linea)}
 .agenda__ok header b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
 .agenda__ok header span{font-size:15px;color:var(--texto-2)}
@@ -459,7 +459,7 @@ strong{font-weight:600}
 .modal{border:0;padding:0;background:transparent;max-width:none;max-height:none;overflow:visible;color:var(--navy)}
 .modal[open]{position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:clamp(0px,2vw,20px)}
 .modal::backdrop{background:rgba(10,22,40,.78)}
-.modal__caja{position:relative;background:var(--blanco);width:min(100%,1140px);border-radius:var(--r);overflow:hidden;max-height:96dvh;display:flex;flex-direction:column}
+.modal__caja{position:relative;background:var(--blanco);width:min(100%,1140px);border-radius:var(--r-foto);overflow:hidden;max-height:96dvh;display:flex;flex-direction:column}
 @media (min-width:960px){.modal__caja{display:grid;grid-template-columns:1.12fr .88fr;height:min(88dvh,780px)}}
 .modal__x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:var(--r);background:var(--blanco);border:1px solid var(--borde-campo);color:var(--navy);cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
 .galeria-col{display:flex;flex-direction:column;background:var(--navy);min-width:0;flex:none}
@@ -573,7 +573,7 @@ strong{font-weight:600}
     <div class="portada__grid" id="portadaGrid">
       <div class="portada__txt">
         <h1><span class="fino">La casa que buscás</span> <span>existe.</span></h1>
-        <p class="bajada">Trabajamos con pocas propiedades a la vez para darle a cada una el tiempo que necesita.</p>
+        <p class="bajada">Cada búsqueda es distinta, y nuestra forma de trabajar también. Hace más de 20 años que acompañamos a nuestros clientes, desde la búsqueda de una propiedad hasta la concreción de cada operación.</p>
 
         <form class="buscador" id="buscador" aria-label="Buscar propiedades">
           <div class="segmento" role="group" aria-label="Operación">
@@ -652,17 +652,17 @@ strong{font-weight:600}
         <div class="cabeza">
           <h2>Contanos qué buscás y la encontramos.</h2>
           <p class="bajada">
-            La mayoría busca al revés: mira lo que está publicado y trata de conformarse.
-            Nosotros escuchamos qué necesitás (zona, presupuesto, requisitos y gustos) y salimos a buscarlo,
-            esté publicado o no.
+            No limitamos tu búsqueda a las propiedades que tenemos publicadas. Entendemos tus necesidades,
+            tus gustos y tu presupuesto, y ponemos a trabajar más de 20 años de experiencia junto con nuevas
+            herramientas para encontrar exactamente lo que buscás.
           </p>
         </div>
         <ul class="promesas">
-          <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Una persona a cargo de tu búsqueda.</strong> No un formulario: alguien que te conoce y te avisa.</span></li>
+          <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Búsqueda activa y personalizada.</strong> Una persona que trabaja exclusivamente en función de tu búsqueda. Entiende lo que necesitás, explora el mercado y te mantiene informado.</span></li>
           <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Propiedades antes de que se publiquen.</strong> Muchas operaciones se cierran sin llegar nunca a un portal.</span></li>
           <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><span><strong>Seguimiento hasta la llave en la mano.</strong> Visitas, oferta, reserva y escritura, con vos en cada paso.</span></li>
         </ul>
-        <p class="nota" style="margin-top:22px">Cómo cruzamos lo que buscás con lo que tenemos es método nuestro. Lo que sí te podemos decir es que empieza con una charla de quince minutos.</p>
+        <p class="nota" style="margin-top:22px">Podemos comenzar a trabajar con los datos de tu búsqueda. Una llamada o una reunión nos permite conocer mejor tus preferencias y afinar aún más los resultados.</p>
         <div class="acciones">
           <a class="btn" data-wa="Hola, quiero que me ayuden a encontrar una propiedad. Estoy buscando…" href="#">Contar qué busco por WhatsApp</a>
           <a class="btn btn--linea" data-tel-bautista href="#">Llamar</a>
@@ -680,15 +680,17 @@ strong{font-weight:600}
     <div class="cabeza">
       <h2>Cuidamos tu propiedad.</h2>
       <p class="bajada">
-        Zanabria Inmobiliaria empezó como empiezan las cosas serias: con un cartel, un teléfono y la idea
-        de que quien confía su casa merece saber exactamente qué está pasando con ella. Cambió la herramienta
-        (hoy hay video, redes y esta web), no la forma de trabajar.
+        Más de 20 años de experiencia y más de 170 propiedades bajo nuestra administración respaldan
+        nuestra forma de trabajar. Generamos un amplio alcance para cada propiedad, pero no alquilamos al
+        primer interesado. Evaluamos, seleccionamos y mantenemos informado al propietario durante todo el
+        proceso. Entendemos que detrás de cada alquiler hay un patrimonio que cuidar, por eso nuestra
+        responsabilidad no termina al cerrar una operación: ahí comienza una relación a largo plazo.
       </p>
     </div>
     <ul class="pilares">
       <li class="pilar"><em>Comunicación</em><h3>Clara, transparente y constante</h3><p>Sabés qué pasó esta semana con tu propiedad: cuántas consultas entraron, cuántas visitas hubo y qué dijo la gente que la vio.</p></li>
       <li class="pilar"><em>Estrategia</em><h3>Personalizada para cada propiedad</h3><p>No hay una receta única. Definimos precio, fotos, video y canales según lo que esa propiedad necesita para venderse bien.</p></li>
-      <li class="pilar"><em>Acompañamiento</em><h3>Durante todo el proceso</h3><p>Desde la primera visita hasta la firma. Una persona a cargo que atiende el teléfono, no un conmutador.</p></li>
+      <li class="pilar"><em>Acompañamiento</em><h3>Durante todo el proceso</h3><p>Desde la primera visita hasta la firma. Contacto directo con nuestro equipo. Contás con tres personas que conocen tu operación y pueden acompañarte en cada etapa del proceso.</p></li>
       <li class="pilar"><em>Valor</em><h3>Tasación con fundamento</h3><p>Tasamos con operaciones reales de la zona, no con lo que a todos nos gustaría escuchar.</p></li>
     </ul>
   </div>
@@ -699,13 +701,13 @@ strong{font-weight:600}
   <div class="env">
     <div class="cabeza">
       <h2>Poné tu propiedad en las mejores manos.</h2>
-      <p class="bajada">Primero tasamos con criterio. Después armamos la estrategia: fotos, video, precio de salida y canales. Vos vas a saber, semana a semana, qué se movió.</p>
+      <p class="bajada">Trabajamos tu propiedad desde nuestra cartera de clientes, búsquedas activas y red de contactos profesionales. Complementamos nuestra gestión comercial con estrategias de publicidad y difusión digital para ampliar su alcance y generar nuevas oportunidades.</p>
     </div>
     <ol class="pasos">
-      <li class="paso"><h3>Visitamos y tasamos</h3><p>Vamos a la propiedad, la comparamos con operaciones reales de la zona y te damos un rango de precio con fundamento.</p></li>
+      <li class="paso"><h3>Visitamos y tasamos</h3><p>Conocemos tu propiedad y entendemos tus objetivos como propietario. A partir de un análisis del mercado, te presentamos una tasación fundamentada y acordamos juntos el precio de salida.</p></li>
       <li class="paso"><h3>Armamos la salida</h3><p>Fotos, video, descripción y precio. Decidimos juntos con qué imagen sale al mercado.</p></li>
-      <li class="paso"><h3>Movemos y reportamos</h3><p>Publicamos, difundimos en redes y coordinamos visitas. Te pasamos el detalle de todo lo que pasó.</p></li>
-      <li class="paso"><h3>Negociamos y cerramos</h3><p>Te acompañamos en la oferta, la reserva y la escritura, con el escribano que elijas.</p></li>
+      <li class="paso"><h3>Movemos y reportamos</h3><p>Coordinamos y acompañamos cada visita. Te mantenemos informado sobre las consultas, las visitas y la opinión de los interesados.</p></li>
+      <li class="paso"><h3>Negociamos y cerramos</h3><p>Te asesoramos en cada oferta y te acompañamos en la reserva, el boleto y la escritura, hasta la entrega de la propiedad.</p></li>
     </ol>
     <div class="acciones">
       <a class="btn" data-wa="Hola, quiero vender mi propiedad y necesito una tasación." href="#">Pedir tasación</a>
@@ -732,7 +734,7 @@ strong{font-weight:600}
       <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
         <span><strong>Se alquila más rápido.</strong> Cada mes vacío te cuesta un alquiler entero. Movemos la propiedad en portales, redes y esta web hasta llenarla.</span></li>
       <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
-        <span><strong>Precios competitivos.</strong> Somos una inmobiliaria chica y nuestros honorarios lo reflejan.</span></li>
+        <span><strong>Honorarios claros y transparentes.</strong> Trabajamos bajo el régimen arancelario establecido por la Ley Provincial 10.973, en función del servicio profesional contratado.</span></li>
       <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
         <span><strong>Te sacás los dolores de cabeza.</strong> El reclamo por la pérdida de agua, el ajuste que hay que calcular, el inquilino que se atrasa: eso lo manejamos nosotros.</span></li>
       <li><svg viewBox="0 0 24 24" stroke-linecap="square" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
@@ -740,9 +742,9 @@ strong{font-weight:600}
     </ul>
 
     <ol class="pasos">
-      <li class="paso"><h3>Publicamos y difundimos</h3><p>Fotos, video y publicación en portales, redes y esta web. Todo el movimiento es orgánico y real.</p></li>
+      <li class="paso"><h3>Publicamos y difundimos</h3><p>Generamos un amplio alcance para tu propiedad: nuestra cartera de interesados, portales inmobiliarios, redes sociales y esta web.</p></li>
       <li class="paso"><h3>Filtramos interesados</h3><p>Mostramos la propiedad, revisamos garantías y antecedentes, y te presentamos solo lo que pasa el filtro.</p></li>
-      <li class="paso"><h3>Firmamos el contrato</h3><p>Redactamos, coordinamos la firma, hacemos el inventario y entregamos las llaves.</p></li>
+      <li class="paso"><h3>Firmamos el contrato</h3><p>Redactamos el contrato, coordinamos la firma, realizamos el inventario de la propiedad y hacemos la entrega de llaves.</p></li>
       <li class="paso"><h3>Cobramos y te pagamos</h3><p>Cobramos el alquiler todos los meses, seguimos los ajustes y te transferimos o te bajamos el efectivo. Vos mirás el resumen.</p></li>
     </ol>
 
@@ -808,40 +810,6 @@ strong{font-weight:600}
         <p>Estamos armando un grupo para avisar primero cuando se abre un proyecto nuevo, cuando sube la etapa de obra o cuando queda una unidad liberada. Dejanos tu número y te sumamos apenas esté.</p>
       </div>
       <a class="btn" data-wa-bautista="Hola, quiero que me sumen a la comunidad de WhatsApp de proyectos en pozo." href="#">Quiero que me sumen</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== SOBRE ESTE SITIO ===================== -->
-<section class="sec sec--claro" id="sitio">
-  <div class="env">
-    <div class="dos" id="sitioGrid">
-      <div>
-        <div class="cabeza">
-          <h2>Por qué existe esta web.</h2>
-          <p class="bajada">
-            Soy <strong>Bautista</strong>. Manejo la comunicación digital de Zanabria Inmobiliaria y trabajo
-            en ventas y alquileres: las campañas para difundir las propiedades, el contenido con el que
-            presentamos cada unidad y los canales por los que entran las consultas.
-          </p>
-        </div>
-        <p style="margin-top:18px">
-          Armé esta página para que el que llega desde Instagram encuentre todo junto: las propiedades,
-          los proyectos y la forma de escribirnos. Así evacuamos las dudas mucho más rápido.
-        </p>
-        <p>
-          Esta web corre sobre un hosting básico. Es a propósito: preferimos salir simple, ver qué funciona
-          y mejorarla sobre la marcha, antes que pasar meses puliendo algo que nadie usa.
-        </p>
-        <p>
-          Ah, y sí: cada tanto paso con Ignacio por propiedades que mostramos con algún colega, solo para
-          ver cómo quedaron. Nosotros le decimos seguimiento. Los vecinos le dicen otra cosa.
-        </p>
-      </div>
-      <div id="sitioVideo">
-        <div class="marco" id="videoAutor"></div>
-        <p class="pie-media">Detrás de la web</p>
-      </div>
     </div>
   </div>
 </section>
