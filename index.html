@@ -489,6 +489,12 @@ strong{font-weight:600}
 .ficha-acciones .btn{width:100%}
 .btn--wa{background:#25D366;border-color:#25D366;color:var(--navy)}
 @media (hover:hover){.btn--wa:hover{background:#1EBE5A;border-color:#1EBE5A;color:var(--navy)}}
+.desc p{margin:0 0 .9em}
+.desc .desc__tit{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3;color:var(--navy);margin-top:4px}
+.desc strong{color:var(--navy)}
+.desc__lista{margin:0 0 .9em;padding-left:20px;color:var(--texto-2)}
+.desc__lista li{margin:4px 0;padding-left:2px}
+.desc__lista li::marker{color:var(--steel)}
 .bloque{margin-top:22px}
 .mini-tit{margin-bottom:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -1784,6 +1790,35 @@ const DEFAULTS = {
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) { /* sin historial */ }
   };
 
+  /* ---------- Descripciones: títulos (#), listas (- * •) y negritas (**) ---------- */
+  function textoRico(t) {
+    const lineas = String(t || "").replace(/\r/g, "").split("\n");
+    const enLinea = (x) => esc(x).replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>");
+    let html = "", parrafo = [], lista = false;
+    const cerrarParrafo = () => { if (parrafo.length) { html += "<p>" + enLinea(parrafo.join("\n")) + "</p>"; parrafo = []; } };
+    const cerrarLista = () => { if (lista) { html += "</ul>"; lista = false; } };
+    lineas.forEach((ln) => {
+      const s = ln.trim();
+      let m;
+      if (!s) { cerrarParrafo(); cerrarLista(); return; }
+      if ((m = s.match(/^#{1,6}\s+(.+)$/))) {
+        cerrarParrafo(); cerrarLista();
+        html += '<p class="desc__tit">' + enLinea(m[1].replace(/\*\*/g, "")) + "</p>";
+        return;
+      }
+      if ((m = s.match(/^[-*•]\s+(.+)$/))) {
+        cerrarParrafo();
+        if (!lista) { html += '<ul class="desc__lista">'; lista = true; }
+        html += "<li>" + enLinea(m[1]) + "</li>";
+        return;
+      }
+      cerrarLista();
+      parrafo.push(s);
+    });
+    cerrarParrafo(); cerrarLista();
+    return html;
+  }
+
   /* ---------- Modal de propiedad ---------- */
   const modal = $("#modal");
   let gi = 0, actual = null, visor = false;
@@ -1855,7 +1890,7 @@ const DEFAULTS = {
             esc(waCon(numConsulta, mensajeConsulta(p))) + '">' + ICONO_WA + "<span>WhatsApp</span></a>" +
         "</div>" +
         filaSpecs(p) +
-        (txt(p.descripcion) ? "<p>" + esc(p.descripcion).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br>") + "</p>" : "") +
+        (txt(p.descripcion) ? '<div class="desc">' + textoRico(p.descripcion) + "</div>" : "") +
         chips("Servicios", p.servicios) +
         chips("Características", p.extras) +
         (txt(p.videoYoutube) ? '<div class="bloque"><h4 class="mini-tit">Video</h4><div class="marco">' +
